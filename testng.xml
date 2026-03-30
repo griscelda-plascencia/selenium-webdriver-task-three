@@ -1,5 +1,5 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name="CucumberParallelSuite" parallel="tests" thread-count="3">
+<suite name="ParallelSuite" parallel="tests" thread-count="3">
     <test name="Login_Chrome">
         <parameter name="browser" value="chrome"/>
         <classes>
@@ -18,4 +18,51 @@
             <class name="org.example.RunCucumberTest"/>
         </classes>
     </test>
+    <!-- Add TestNG group tests below -->
+    <test name="RegressionTests">
+        <groups>
+            <run>
+                <include name="Regression"/>
+            </run>
+        </groups
+        >
+        <classes>
+            <class name="org.example.TestGroupsDemo"/>
+        </classes>
+    </test>
+
+    <test name="FunctionalTests">
+        <groups>
+            <run>
+                <include name="Functional"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="org.example.TestGroupsDemo"/>
+        </classes>
+    </test>
+
+    <test name="SmokeAndRegression">
+        <groups>
+            <run>
+                <include name="Smoke"/>
+                <include name="Regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="org.example.TestGroupsDemo"/>
+        </classes>
+    </test>
+
+    <test name="AllExceptRegression">
+        <groups>
+            <run>
+                <exclude name="Regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="org.example.TestGroupsDemo"/>
+        </classes>
+    </test>
 </suite>
+

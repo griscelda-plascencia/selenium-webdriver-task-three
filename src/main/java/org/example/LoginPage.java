@@ -20,6 +20,9 @@ public class LoginPage {
     @FindBy(css = ".flash.success")
     private WebElement successMessage;
 
+    @FindBy(css = ".flash.error")
+    private WebElement errorMessage;
+
     public LoginPage(WebDriver driver) {
         this.driver = driver;
         PageFactory.initElements(driver, this);
@@ -41,5 +44,9 @@ public class LoginPage {
 
     public String getSuccessMessage() {
         return successMessage.getText();
+    }
+
+    public String getErrorMessage() {
+        return errorMessage.getText();
     }
 }
